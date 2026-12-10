@@ -39,7 +39,7 @@ async def read_menu(request: Request):
     c.execute('SELECT * FROM products')
     items = c.fetchall()
     conn.close()
-    return templates.TemplateResponse("index.html", {"request": request, "items": items})
+    return templates.TemplateResponse(request, "index.html", {"items": items})
 
 @app.post("/order")
 async def create_order(request: Request):
