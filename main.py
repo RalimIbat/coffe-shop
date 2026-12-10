@@ -70,7 +70,7 @@ async def admin_panel(request: Request):
     c.execute('SELECT * FROM orders ORDER BY id DESC')
     orders = c.fetchall()
     conn.close()
-    return templates.TemplateResponse("admin.html", {"request": request, "orders": orders})
+    return templates.TemplateResponse(request, "admin.html", {"orders": orders})
 
 @app.post("/admin/update/{order_id}")
 async def update_status(order_id: int):
